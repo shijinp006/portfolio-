@@ -42,7 +42,7 @@ export const arsenal = [
 ];
 
 export const gear = ["Git", "GitHub", "GitLab", "Firebase", "Canva"];
-export const safehouses = ["Vercel", "Railway", "Firebase"];
+export const safehouses = ["Vercel", "Railway", "Firebase", "Hostinger"];
 
 export const missions = [
   {
@@ -89,7 +89,40 @@ export const missions = [
   },
 ];
 
-export const heists = [
+export type MockKind = "orders" | "dispatch" | "store" | "yacht";
+
+export type Heist = {
+  codename: string;
+  title: string;
+  subtitle: string;
+  status: string;
+  link: string;
+  accent: string;
+  /** which fake app window to draw for it */
+  mock: MockKind;
+  /** shown in the stacked cards on the home page; every heist is on /projects */
+  featured: boolean;
+  crew: string[];
+  loot: string[];
+};
+
+export const heists: Heist[] = [
+  {
+    codename: "The Marina Job",
+    title: "SeaSeekrs",
+    subtitle: "Yacht & Boat Rental Platform",
+    status: "Live",
+    link: "https://seaseekrs.vercel.app",
+    accent: "#4f8cff",
+    mock: "yacht",
+    featured: true,
+    crew: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS", "GSAP"],
+    loot: [
+      "Yacht and boat rental site for Dubai with tours, services and a blog",
+      "Admin panel for boats, bookings, amenities, services and users",
+      "SEO studio to edit pages, meta tags and posts, with draft preview before publishing",
+    ],
+  },
   {
     codename: "The Procurement Job",
     title: "Fawri.app",
@@ -97,6 +130,8 @@ export const heists = [
     status: "Live",
     link: "https://admin.fawri.in",
     accent: "#ff2e88",
+    mock: "orders",
+    featured: true,
     crew: ["React.js", "Node.js", "Express.js", "MySQL"],
     loot: [
       "Create purchase orders, add items with quantities and manage design codes",
@@ -111,6 +146,8 @@ export const heists = [
     status: "Live",
     link: "",
     accent: "#22d3ee",
+    mock: "dispatch",
+    featured: true,
     crew: ["React.js", "Node.js", "Express.js", "MySQL"],
     loot: [
       "Vehicle, driver and delivery-trip management for e-commerce operations",
@@ -125,6 +162,8 @@ export const heists = [
     status: "Learning project",
     link: "",
     accent: "#ff9f1c",
+    mock: "store",
+    featured: false,
     crew: ["HTML", "CSS", "JavaScript", "Node.js"],
     loot: [
       "Product listing, shopping cart and checkout flow",

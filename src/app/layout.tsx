@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Space_Grotesk, Permanent_Marker } from "next/font/google";
 import "./globals.css";
+import PageTransition from "@/components/PageTransition";
 
 const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -22,7 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // (browser extensions like ColorZilla or Grammarly inject attributes there before React loads).
     // Mismatches inside the page are still reported.
     <html lang="en" className={`${display.variable} ${body.variable} ${marker.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        {/* after the page, so the new page has set itself up before the wipe lifts */}
+        <PageTransition />
+      </body>
     </html>
   );
 }

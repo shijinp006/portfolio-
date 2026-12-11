@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { setLenis } from "@/lib/lenis";
 import { isReady, onReady } from "@/lib/ready";
+import { takeScrollTarget } from "@/lib/transition";
 
 export default function SmoothScroll() {
   useEffect(() => {
@@ -27,15 +28,24 @@ export default function SmoothScroll() {
 
     // Hold the page still until the loading screen is gone.
     if (!isReady()) lenis.stop();
+    let jump = 0;
     const off = onReady(() => {
       lenis.start();
       ScrollTrigger.refresh();
+      // Coming from another page with a target (e.g. "Back to heists"): start right there.
+      // Next frame, so it lands after the router's own scroll-to-top.
+      jump = requestAnimationFrame(() => {
+        const target = takeScrollTarget();
+        const el = target ? document.querySelector<HTMLElement>(target) : null;
+        if (el) lenis.scrollTo(el, { immediate: true, force: true });
+      });
     });
 
     // Fonts change layout -> recalc trigger positions once they land.
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
+      cancelAnimationFrame(jump);
       off();
       gsap.ticker.remove(tick);
       lenis.destroy();

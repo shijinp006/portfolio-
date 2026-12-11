@@ -4,88 +4,10 @@ import { useRef } from "react";
 import type { CSSProperties } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { heists } from "@/data/profile";
+import MockUI from "@/components/MockUI";
+import TransitionLink from "@/components/TransitionLink";
 
-function MockUI({ variant }: { variant: number }) {
-  if (variant === 0) {
-    // Purchase orders table
-    return (
-      <div className="mock">
-        <div className="mock__bar">
-          <i />
-          <i />
-          <i />
-          <span>admin.fawri.in</span>
-        </div>
-        <div className="mock__body">
-          <div className="mock__row mock__row--head">
-            <span>PO #</span>
-            <span>Items</span>
-            <span>Status</span>
-          </div>
-          {["PO-1042", "PO-1041", "PO-1040", "PO-1039", "PO-1038"].map((po, i) => (
-            <div className="mock__row" key={po}>
-              <span>{po}</span>
-              <span className="mock__line" style={{ width: `${70 - i * 9}%` }} />
-              <span className={`mock__pill ${i % 3 === 0 ? "is-warn" : "is-ok"}`}>{i % 3 === 0 ? "Pending" : "Approved"}</span>
-            </div>
-          ))}
-          <div className="mock__upload">⬆ Drop documents here</div>
-        </div>
-      </div>
-    );
-  }
-  if (variant === 1) {
-    // Trip tracking
-    return (
-      <div className="mock">
-        <div className="mock__bar">
-          <i />
-          <i />
-          <i />
-          <span>dispatch · live trips</span>
-        </div>
-        <div className="mock__body mock__body--map">
-          <svg viewBox="0 0 300 160" className="mock__map" aria-hidden="true">
-            <path d="M20 130 C 70 120, 80 60, 140 70 S 230 30, 280 40" className="mock__route" />
-            <circle cx="20" cy="130" r="6" className="mock__node" />
-            <circle cx="140" cy="70" r="6" className="mock__node" />
-            <circle cx="280" cy="40" r="6" className="mock__node mock__node--end" />
-            <circle r="5" className="mock__truck">
-              <animateMotion dur="5s" repeatCount="indefinite" path="M20 130 C 70 120, 80 60, 140 70 S 230 30, 280 40" />
-            </circle>
-          </svg>
-          {["Trip #208 · Driver A", "Trip #207 · Driver K", "Trip #206 · Driver R"].map((t, i) => (
-            <div className="mock__row" key={t}>
-              <span>{t}</span>
-              <span className={`mock__pill ${i === 0 ? "is-warn" : "is-ok"}`}>{i === 0 ? "En route" : "Delivered"}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-  // Storefront
-  return (
-    <div className="mock">
-      <div className="mock__bar">
-        <i />
-        <i />
-        <i />
-        <span>e-cart · shop</span>
-      </div>
-      <div className="mock__body mock__grid">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div className="mock__product" key={i}>
-            <div className="mock__thumb" />
-            <span className="mock__line" style={{ width: "80%" }} />
-            <span className="mock__price">₹{(i + 2) * 249}</span>
-          </div>
-        ))}
-        <div className="mock__cart">🛒 3 in cart · Checkout</div>
-      </div>
-    </div>
-  );
-}
+const featured = heists.filter((h) => h.featured);
 
 export default function Heists() {
   const root = useRef<HTMLElement>(null);
@@ -96,9 +18,9 @@ export default function Heists() {
       const cards = q(".js-heist") as HTMLElement[];
 
       // Each card sinks back into the pile when the next one slides over it.
-      // Only when the screen is tall enough for sticky stacking (see CSS, max-height: 600px).
+      // Only when the screen is tall enough for sticky stacking (see CSS, max-height: 450px).
       const mm = gsap.matchMedia();
-      mm.add("(min-height: 601px)", () => {
+      mm.add("(min-height: 451px)", () => {
         cards.forEach((card, i) => {
           const next = cards[i + 1];
           if (!next) return;
@@ -142,7 +64,7 @@ export default function Heists() {
         </header>
 
         <div className="heists__stack">
-          {heists.map((h, i) => (
+          {featured.map((h, i) => (
             <article
               key={h.title}
               className="heist js-heist"
@@ -176,11 +98,20 @@ export default function Heists() {
                 </div>
               </div>
               <div className="heist__visual js-visual">
-                <MockUI variant={i} />
+                <MockUI kind={h.mock} />
               </div>
               <div className="heist__shade js-shade" />
             </article>
           ))}
+        </div>
+
+        <div className="heists__more" data-fade>
+          <p>
+            {heists.length} jobs on the board · {heists.filter((h) => h.status === "Live").length} live
+          </p>
+          <TransitionLink href="/projects" label="Heist board" className="btn btn--primary">
+            View more heists <span aria-hidden="true">→</span>
+          </TransitionLink>
         </div>
       </div>
     </section>
