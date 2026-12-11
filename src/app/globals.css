@@ -680,80 +680,114 @@ button {
   will-change: transform;
 }
 .scene__sky {
+  /* teal-to-mint sky, colours taken from the poster's city panel */
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    #12062e 0%,
-    #3a0f63 22%,
-    #8a1f84 40%,
-    #e0367e 54%,
-    #ff7a59 63%,
-    #ffb45e 68%,
-    #ffd88a 70.5%
+  background: linear-gradient(180deg, #0c6a84 0%, #1597a3 30%, #2cb7b2 52%, #4fcdb6 68%, #7fdcb5 82%);
+}
+.scene__towers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 80%;
+}
+.scene__ground {
+  /* city base fades into the page below */
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(10, 6, 20, 0) 0%, rgba(10, 6, 20, 0.7) 55%, #0a0614 100%);
+}
+.scene__dots,
+.scene__dots::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene__dots {
+  /* print halftone, like the poster */
+  background: radial-gradient(rgba(2, 32, 48, 0.3) 1px, transparent 1.5px) 0 0 / 5px 5px;
+}
+.scene__dots::before {
+  /* heavier dots up top, comic shading */
+  content: "";
+  background: radial-gradient(rgba(2, 32, 48, 0.35) 2px, transparent 2.6px) 0 0 / 11px 11px;
+  -webkit-mask: linear-gradient(180deg, #000, transparent 45%);
+  mask: linear-gradient(180deg, #000, transparent 45%);
+}
+
+/* slanted comic side panels with black gutters (parallel "/" edges) */
+.scene {
+  --side-top: 19%;
+  --side-bot: 11%;
+  --gutter: 8px;
+}
+.scene__side {
+  position: absolute;
+  inset: 0;
+  background: #050200;
+  pointer-events: none;
+}
+.scene__side--l {
+  clip-path: polygon(0 0, var(--side-top) 0, var(--side-bot) 100%, 0 100%);
+}
+.scene__side--r {
+  clip-path: polygon(calc(100% - var(--side-bot)) 0, 100% 0, 100% 100%, calc(100% - var(--side-top)) 100%);
+}
+.scene__side-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scene__side--l .scene__side-fill {
+  background: linear-gradient(175deg, #ff2e88 0%, #ff5e6c 40%, #ff9a52 72%, #ffc15e 100%);
+  clip-path: polygon(
+    0 0,
+    calc(var(--side-top) - var(--gutter)) 0,
+    calc(var(--side-bot) - var(--gutter)) 100%,
+    0 100%
   );
 }
-.sun {
-  position: absolute;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #fff1a8 0%, #ffc44d 28%, #ff7a4d 60%, #ff2e88 100%);
-  -webkit-mask: linear-gradient(180deg, #000 45%, transparent 45%),
-    repeating-linear-gradient(180deg, #000 0 16px, transparent 16px 24px);
-  mask: linear-gradient(180deg, #000 45%, transparent 45%),
-    repeating-linear-gradient(180deg, #000 0 16px, transparent 16px 24px);
-  box-shadow: 0 0 120px 30px rgba(255, 122, 89, 0.35);
+.scene__side--r .scene__side-fill {
+  background: linear-gradient(185deg, #9a14b4 0%, #7a17ad 45%, #4a148f 80%, #2a0c5c 100%);
+  clip-path: polygon(
+    calc(100% - var(--side-bot) + var(--gutter)) 0,
+    100% 0,
+    100% 100%,
+    calc(100% - var(--side-top) + var(--gutter)) 100%
+  );
 }
-.scene__sun {
-  left: 50%;
-  top: 70%;
-  width: min(62vw, 62vh);
-  height: min(62vw, 62vh);
-  transform: translate(-50%, -62%);
-}
-.scene__skyline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(70.6% - min(22vw, 26vh));
-  width: 100%;
-  height: min(22vw, 26vh);
-  color: #2a0c45;
-}
-.scene__sea {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 70.5%;
-  bottom: 0;
-  background:
-    repeating-linear-gradient(180deg, rgba(255, 190, 120, 0.22) 0 2px, transparent 2px 14px),
-    linear-gradient(180deg, #4b1468 0%, #1d0833 55%, #0a0614 100%);
-}
-.scene__sea::before {
+.scene__side-fill::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 0;
-  width: min(40vw, 40vh);
-  height: 100%;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(180deg, rgba(255, 200, 120, 0.6) 0 3px, transparent 3px 12px);
-  -webkit-mask: linear-gradient(180deg, #000, transparent 75%);
-  mask: linear-gradient(180deg, #000, transparent 75%);
-  filter: blur(1px);
+  inset: 0;
+  background: radial-gradient(rgba(255, 255, 255, 0.2) 1.2px, transparent 1.6px) 0 0 / 8px 8px;
+  mix-blend-mode: overlay;
+}
+.scene__side-fill::after {
+  /* panel bottoms fade into the page too */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(10, 6, 20, 0), #0a0614);
 }
 .scene__palm {
   position: absolute;
   bottom: -2%;
-  height: 92%;
-  color: #12051f;
-  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.4));
+  height: 78%;
+  color: rgba(46, 6, 46, 0.6);
 }
-.scene__palm--l {
-  left: -6%;
+.scene__side--l .scene__palm {
+  left: -5%;
 }
-.scene__palm--r {
-  right: -6%;
+.scene__side--r .scene__palm {
+  right: -5%;
+  color: rgba(20, 4, 44, 0.7);
 }
 .scene__content {
   position: absolute;
@@ -771,15 +805,19 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 60% 45% at 50% 45%, rgba(10, 6, 20, 0.55), transparent 75%);
+  /* light teal shade behind the text */
+  background: radial-gradient(ellipse 55% 42% at 50% 48%, rgba(3, 40, 60, 0.35), transparent 75%);
 }
 .scene__kicker {
-  margin: 0 0 14px;
+  /* comic caption sticker, same as the loader's */
+  margin: 0 0 16px;
+  padding: 4px 14px;
   font-family: var(--marker);
   font-size: clamp(14px, 1.6vw, 20px);
-  color: var(--gold);
+  color: #120a24;
+  background: var(--gold);
+  box-shadow: 4px 4px 0 #04263a;
   transform: rotate(-2deg);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 .scene__title {
   margin: 0;
@@ -789,7 +827,10 @@ button {
   line-height: 0.9;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  filter: drop-shadow(0 8px 0 rgba(10, 6, 20, 0.55));
+  /* inked outline + hard print shadow so it reads on the light sky */
+  -webkit-text-stroke: 0.03em #04263a;
+  paint-order: stroke fill;
+  filter: drop-shadow(4px 6px 0 #04263a);
 }
 .scene__title .grad-text {
   background: linear-gradient(180deg, #fff6c8 0%, #ffd166 35%, #ff7a59 70%, #ff2e88 100%);
@@ -797,11 +838,19 @@ button {
   background-clip: text;
 }
 .scene__sub {
+  /* dark comic caption box */
   margin: 22px auto 30px;
-  max-width: 580px;
+  max-width: 600px;
+  padding: 10px 18px;
   font-size: clamp(14px, 1.2vw, 17px);
-  color: #fbeeff;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  color: #eafffb;
+  background: rgba(3, 34, 52, 0.88);
+  border: 2px solid #050200;
+  box-shadow: 5px 5px 0 rgba(2, 20, 32, 0.45);
+}
+.scene .btn--ghost {
+  background: rgba(3, 34, 52, 0.85);
+  box-shadow: inset 0 0 0 2px #fff;
 }
 .scene__cta {
   display: flex;
@@ -2329,14 +2378,20 @@ button {
     width: 14px;
     height: 14px;
   }
+  .scene {
+    /* slimmer side panels so the title has room */
+    --side-top: 12%;
+    --side-bot: 6%;
+    --gutter: 6px;
+  }
   .scene__palm {
-    height: 62%;
+    height: 52%;
   }
-  .scene__palm--l {
-    left: -20%;
+  .scene__side--l .scene__palm {
+    left: -16%;
   }
-  .scene__palm--r {
-    right: -20%;
+  .scene__side--r .scene__palm {
+    right: -16%;
   }
   .arsenal__grid {
     grid-template-columns: 1fr;

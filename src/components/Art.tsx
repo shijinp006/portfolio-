@@ -42,8 +42,55 @@ export function Skyline({ className = "" }: { className?: string }) {
   );
 }
 
-export function Sun({ className = "" }: { className?: string }) {
-  return <div className={`sun ${className}`} aria-hidden="true" />;
+/** Skyscraper silhouettes for one layer of the city. Fixed seed, so the server and browser draw the same city. */
+function towerPaths(seed: number, minH: number, maxH: number, valley: number) {
+  let s = seed;
+  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const r = Math.round;
+  let body = "";
+  let trim = "";
+  for (let x = -30; x < 1470; ) {
+    const w = 38 + r(rand() * 56);
+    const u = (x + w / 2) / 1440;
+    const dip = 1 - valley * Math.exp(-(((u - 0.5) / 0.2) ** 2)); // lower in the middle, behind the title
+    const h = r((minH + (maxH - minH) * rand()) * dip);
+    const top = 600 - h;
+    const kind = rand();
+    if (kind < 0.3) {
+      body += `M${x} 600V${top}H${x + w}V600Z`;
+    } else {
+      // set-back crown, sometimes with a needle on top
+      const inset = r(w * 0.22);
+      const step = top + r(h * 0.14);
+      body += `M${x} 600V${step}H${x + inset}V${top}H${x + w - inset}V${step}H${x + w}V600Z`;
+      if (kind > 0.62) {
+        const c = r(x + w / 2);
+        body += `M${c - 3} ${top}V${top - r(30 + rand() * 50)}H${c + 3}V${top}Z`;
+      }
+    }
+    if (w > 50) {
+      for (let k = 1; k <= 2; k++) {
+        const sx = x + r((w * k) / 3) - 2;
+        trim += `M${sx} ${top + 24}H${sx + 4}V600H${sx}Z`;
+      }
+    }
+    x += w + r(rand() * 12) - 4;
+  }
+  return { body, trim };
+}
+
+const FAR_TOWERS = towerPaths(11, 220, 480, 0.1);
+const NEAR_TOWERS = towerPaths(29, 130, 440, 0.45);
+
+/** Comic-poster city: a hazy back row and a dark front row of skyscrapers. */
+export function Towers({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d={FAR_TOWERS.body} fill="#11728a" opacity="0.8" />
+      <path d={NEAR_TOWERS.body} fill="#043753" />
+      <path d={NEAR_TOWERS.trim} fill="#0b5674" opacity="0.7" />
+    </svg>
+  );
 }
 
 export function Stars({ count = 5, filled = 5, className = "" }: { count?: number; filled?: number; className?: string }) {

@@ -24,7 +24,7 @@ Everything — summary, skills, experience, projects, contact — is in [`src/da
 | Section | Effect |
 | --- | --- |
 | Loader | Comic-panel loading screen (poster, sunset, city) with tips, spinner + progress; wipes up. First visit only |
-| Hero | Pinned: poster zooms in → name appears with the city inside its letters → fly through the "I" into the next scene |
+| Hero | Pinned: poster zooms in → name appears with the city inside its letters → fly through the "I" into a teal comic-poster city (skyscrapers, print dots, slanted side panels) |
 | Profile | Card swing-in, scroll-scrubbed word highlight, count-ups, stat bars |
 | Arsenal | Interactive skill wheel (hover / auto-cycle) |
 | Missions | Pinned horizontal scroll through work experience |

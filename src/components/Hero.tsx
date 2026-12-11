@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onReady } from "@/lib/ready";
 import { scrollToTarget } from "@/lib/lenis";
-import { Palm, Skyline, Stars, Sun } from "./Art";
+import { Palm, Stars, Towers } from "./Art";
 import { profile } from "@/data/profile";
 
 /** Sum offsetLeft/Top up to `stop` — layout values, unaffected by transforms. */
@@ -140,12 +140,21 @@ export default function Hero() {
     <section ref={root} id="top" className="hero">
       {/* Layer 1 — the world behind the name */}
       <div className="scene js-scene">
+        {/* Comic-poster city like the poster's teal panel, framed by slanted side panels */}
         <div className="scene__sky" />
-        <Sun className="scene__sun" />
-        <Skyline className="scene__skyline" />
-        <div className="scene__sea" />
-        <Palm className="scene__palm scene__palm--l" />
-        <Palm className="scene__palm scene__palm--r" flip />
+        <Towers className="scene__towers" />
+        <div className="scene__ground" />
+        <div className="scene__dots" />
+        <div className="scene__side scene__side--l" aria-hidden="true">
+          <div className="scene__side-fill">
+            <Palm className="scene__palm" />
+          </div>
+        </div>
+        <div className="scene__side scene__side--r" aria-hidden="true">
+          <div className="scene__side-fill">
+            <Palm className="scene__palm" flip />
+          </div>
+        </div>
         <div className="scene__content">
           <p className="scene__kicker js-scene-fade">Malappuram, Kerala · Shipping since 2024</p>
           <h2 className="scene__title">
