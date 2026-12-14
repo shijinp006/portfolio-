@@ -1,0 +1,633 @@
+/* =========================================================
+   IT theme · developer room in the neon-sunset palette
+   Turned on by data-theme="it" on <html> (src/lib/theme.ts).
+   Rules for existing parts are scoped to [data-theme="it"], so the GTA look stays untouched;
+   classes that only exist in the IT markup (sitebg, desk/room scenes, code lines) are not.
+
+   Colours come from the palette in globals.css (--pink, --orange, --gold, --purple, --magenta, --cyan),
+   with color-mix() for see-through shades: change the palette there and this file follows.
+   ========================================================= */
+
+:root[data-theme="it"] {
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+/* =========================================================
+   Site background: fixed sunset wall behind every section
+   ========================================================= */
+.sitebg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+/* the page sits on top of it */
+[data-theme="it"] .main,
+[data-theme="it"] .board {
+  position: relative;
+  z-index: 1;
+}
+.sitebg__glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 125%;
+  will-change: transform;
+  background:
+    radial-gradient(ellipse 50% 32% at 0% 10%, color-mix(in srgb, var(--pink) 26%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 32% at 100% 28%, color-mix(in srgb, var(--purple) 32%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 28% at 6% 58%, color-mix(in srgb, var(--orange) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 96% 82%, color-mix(in srgb, var(--magenta) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, #0c0620 0%, #140a2c 40%, #1a0b30 70%, #0a0614 100%);
+}
+.sitebg__grid {
+  /* wall panels */
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--magenta) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--magenta) 7%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask: radial-gradient(ellipse 85% 75% at 50% 50%, #000 15%, transparent 85%);
+  mask: radial-gradient(ellipse 85% 75% at 50% 50%, #000 15%, transparent 85%);
+}
+.sitebg__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 150vh;
+  will-change: transform;
+}
+.sitebg__led {
+  --led: var(--pink);
+  position: absolute;
+  height: 3px;
+  border-radius: 3px;
+  opacity: 0.6;
+  background: color-mix(in srgb, var(--led) 25%, #fff);
+  box-shadow:
+    0 0 6px 1px var(--led),
+    0 0 24px 4px color-mix(in srgb, var(--led) 55%, transparent),
+    0 24px 80px 18px color-mix(in srgb, var(--led) 12%, transparent);
+}
+.sitebg__led--purple {
+  --led: var(--magenta);
+}
+.sitebg__led--orange {
+  --led: var(--orange);
+}
+.sitebg__scan {
+  /* faint screen scanlines */
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.016) 0 1px, transparent 1px 3px);
+}
+
+/* ---------- Sections: see-through so the wall shows ---------- */
+[data-theme="it"] .profile {
+  background:
+    /* fades in from the hero's solid bottom, so there is no hard edge */
+    linear-gradient(180deg, var(--bg) 0, rgb(var(--bg-rgb) / 0) 26vh),
+    radial-gradient(ellipse 70% 50% at 100% 0%, color-mix(in srgb, var(--purple) 18%, transparent), transparent 60%);
+}
+[data-theme="it"] .arsenal {
+  background:
+    radial-gradient(ellipse 60% 60% at 75% 50%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 65%),
+    rgb(var(--bg-rgb) / 0.35);
+}
+[data-theme="it"] .missions {
+  background:
+    linear-gradient(180deg, rgb(var(--bg-rgb) / 0) 60%, rgb(var(--bg-rgb) / 0.75)),
+    radial-gradient(ellipse 80% 60% at 20% 30%, color-mix(in srgb, var(--cyan) 12%, transparent), transparent 60%),
+    linear-gradient(120deg, rgb(18 10 36 / 0.62) 0%, rgb(29 11 54 / 0.55) 50%, rgb(42 12 61 / 0.6) 100%);
+}
+[data-theme="it"] .heists {
+  background: radial-gradient(ellipse 70% 40% at 0% 20%, color-mix(in srgb, var(--orange) 14%, transparent), transparent 60%);
+}
+[data-theme="it"] .marquee {
+  background: transparent;
+}
+[data-theme="it"] .contact {
+  background: linear-gradient(180deg, transparent 0%, rgb(26 8 50 / 0.55) 60%, rgb(43 11 63 / 0.68) 100%);
+}
+[data-theme="it"] .statbar__ticks {
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), #100a26 calc(10% - 3px) 10%);
+}
+[data-theme="it"] .board {
+  background:
+    radial-gradient(ellipse 70% 40% at 100% 0%, color-mix(in srgb, var(--pink) 14%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 55%, color-mix(in srgb, var(--purple) 14%, transparent), transparent 60%);
+}
+
+/* =========================================================
+   Code lines (screens in the drawn room)
+   ========================================================= */
+.code-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.code-lines__row {
+  display: flex;
+  gap: 3%;
+  height: 3.4%;
+  min-height: 2px;
+}
+.code-lines__tok {
+  border-radius: 2px;
+  opacity: 0.85;
+}
+.code-lines__tok--0 {
+  background: var(--pink);
+}
+.code-lines__tok--1 {
+  background: var(--magenta);
+}
+.code-lines__tok--2 {
+  background: var(--gold);
+}
+.code-lines__tok--3 {
+  background: var(--orange);
+}
+.code-lines__tok--4 {
+  background: rgba(226, 232, 240, 0.45);
+}
+
+/* =========================================================
+   Scene after the zoom, "desk": photo of you coding, text on the left
+   ========================================================= */
+.desk__photo {
+  object-fit: cover;
+  /* keep you (right of centre) in frame on every screen shape */
+  object-position: 60% 40%;
+}
+.desk__tint {
+  /* recolour the photo's blue light into a sunset: purple top right, pink through the middle, orange low left */
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 90%, color-mix(in srgb, var(--orange) 85%, transparent), transparent 75%),
+    linear-gradient(
+      200deg,
+      color-mix(in srgb, var(--magenta) 70%, transparent) 0%,
+      color-mix(in srgb, var(--pink) 60%, transparent) 50%,
+      color-mix(in srgb, var(--orange) 55%, transparent) 100%
+    );
+}
+.desk__shade {
+  /* darker on the left where the text sits, plus the top and bottom edges */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(var(--bg-rgb) / 0.8) 0%, rgb(var(--bg-rgb) / 0.55) 34%, rgb(var(--bg-rgb) / 0.1) 62%, transparent 78%),
+    linear-gradient(180deg, rgb(var(--bg-rgb) / 0.5) 0%, transparent 28%, transparent 72%, rgb(var(--bg-rgb) / 0.6) 100%);
+}
+.scene--desk .scene__content {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: calc(var(--pad) + 2vw);
+}
+.scene--desk .scene__content::before {
+  background: radial-gradient(ellipse 50% 55% at 22% 52%, rgb(var(--bg-rgb) / 0.45), transparent 75%);
+}
+.scene--desk .scene__sub {
+  margin-left: 0;
+  margin-right: 0;
+}
+.scene--desk .scene__cta {
+  justify-content: flex-start;
+}
+@media (max-aspect-ratio: 3/4) {
+  /* phones: text fills the width, so shade the whole photo a bit instead of only the left */
+  .scene--desk .scene__content {
+    padding-left: var(--pad);
+  }
+  .desk__shade {
+    background:
+      linear-gradient(180deg, rgb(var(--bg-rgb) / 0.5) 0%, rgb(var(--bg-rgb) / 0.4) 35%, rgb(var(--bg-rgb) / 0.55) 70%, rgb(var(--bg-rgb) / 0.7) 100%);
+  }
+}
+
+/* ---------- Title block on both developer scenes ---------- */
+:is(.scene--desk, .scene--room) .scene__kicker {
+  box-shadow: 4px 4px 0 #2a0c3d;
+}
+:is(.scene--desk, .scene--room) .scene__title {
+  -webkit-text-stroke: 0.03em #1a0630;
+  filter: drop-shadow(4px 6px 0 #1a0630) drop-shadow(0 0 30px color-mix(in srgb, var(--pink) 35%, transparent));
+}
+:is(.scene--desk, .scene--room) .scene__sub {
+  color: #fbefff;
+  background: rgb(18 10 36 / 0.86);
+  border: 1px solid color-mix(in srgb, var(--pink) 50%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--pink) 22%, transparent);
+}
+:is(.scene--desk, .scene--room) .btn--ghost {
+  background: rgb(18 10 36 / 0.86);
+}
+
+/* =========================================================
+   Scene option "room": drawn neon developer room (not used by default)
+   ========================================================= */
+.dev__wall {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 12.5%),
+    radial-gradient(ellipse 45% 60% at 10% 28%, color-mix(in srgb, var(--pink) 50%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 92% 24%, color-mix(in srgb, var(--purple) 60%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, color-mix(in srgb, var(--orange) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, #120a2e 0%, #1d0b40 45%, #2a0c4a 70%, #12081f 100%);
+}
+.dev__shelf {
+  --led: var(--pink);
+  position: absolute;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--led) 25%, #fff);
+  box-shadow:
+    0 0 8px 2px var(--led),
+    0 0 30px 6px color-mix(in srgb, var(--led) 65%, transparent),
+    0 40px 90px 20px color-mix(in srgb, var(--led) 20%, transparent);
+}
+.dev__shelf::after {
+  /* shelf board on top of the strip */
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 100%;
+  height: 10px;
+  background: linear-gradient(180deg, #24123f, #120a24);
+}
+.dev__shelf--l {
+  top: 25%;
+  left: 12%;
+  width: 30%;
+}
+.dev__shelf--r {
+  --led: var(--magenta);
+  top: 29%;
+  right: 10%;
+  width: 32%;
+}
+.dev__words {
+  position: absolute;
+  top: 10.5%;
+  left: 22%;
+  margin: 0;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(13px, 2.3vh, 22px);
+  line-height: 1.1;
+  color: #ffe4f1;
+  text-shadow:
+    0 0 4px var(--pink),
+    0 0 14px color-mix(in srgb, var(--pink) 85%, transparent),
+    0 0 34px color-mix(in srgb, var(--magenta) 70%, transparent);
+}
+.dev__words::after {
+  content: "";
+  display: block;
+  width: 70%;
+  height: 3px;
+  margin-top: 0.5em;
+  border-radius: 2px;
+  background: #ffe7c2;
+  box-shadow: 0 0 6px var(--orange), 0 0 16px color-mix(in srgb, var(--orange) 80%, transparent);
+}
+.dev__sign {
+  position: absolute;
+  top: 10%;
+  right: 21%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #d4f7ff;
+}
+.dev__sign-icon {
+  width: clamp(54px, 10vh, 110px);
+  height: auto;
+  filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 12px var(--cyan))
+    drop-shadow(0 0 26px color-mix(in srgb, var(--cyan) 80%, transparent));
+  animation: neon-flicker 6s infinite;
+}
+.dev__sign-text {
+  margin-top: 2px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(12px, 2.1vh, 20px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8fbff;
+  text-shadow:
+    0 0 4px var(--cyan),
+    0 0 14px var(--cyan),
+    0 0 30px color-mix(in srgb, var(--cyan) 80%, transparent);
+}
+@keyframes neon-flicker {
+  0%,
+  91%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  92%,
+  94% {
+    opacity: 0.45;
+  }
+}
+.dev__desk {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(96vw, 160vh);
+  height: 40%;
+  transform: translateX(-50%);
+}
+.dev__desk-top {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 18%;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pink) 25%, #fff);
+  box-shadow:
+    0 0 8px 2px var(--pink),
+    0 0 30px 6px color-mix(in srgb, var(--pink) 60%, transparent);
+}
+.dev__desk-top::after {
+  /* desk front, in shadow */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 400%;
+  background: linear-gradient(180deg, #1a0d36, #0a0614);
+}
+.dev__monitor {
+  position: absolute;
+  bottom: calc(18% + 4px);
+  width: 27%;
+  aspect-ratio: 16 / 11;
+}
+.dev__monitor--l {
+  left: 7%;
+  transform: perspective(700px) rotateY(16deg);
+}
+.dev__monitor--r {
+  right: 7%;
+  transform: perspective(700px) rotateY(-16deg);
+}
+.dev__screen {
+  position: absolute;
+  inset: 0 0 13% 0;
+  padding: 6% 7%;
+  overflow: hidden;
+  background: linear-gradient(160deg, #150b2e 0%, #0a0614 100%);
+  border: 3px solid #2a1450;
+  border-radius: 6px;
+  box-shadow:
+    0 0 40px color-mix(in srgb, var(--magenta) 45%, transparent),
+    inset 0 0 30px color-mix(in srgb, var(--magenta) 15%, transparent);
+}
+.dev__stand {
+  position: absolute;
+  left: 44%;
+  bottom: 0;
+  width: 12%;
+  height: 13%;
+  background: linear-gradient(180deg, #2a1450, #120a24);
+}
+.dev__keyboard {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18% + 4px);
+  width: 22%;
+  height: 4%;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 220, 240, 0.35) 0 6%, transparent 6% 7.5%) 3% 30% / 94% 40% no-repeat,
+    #1a0d36;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--pink) 50%, transparent);
+}
+.dev__scan {
+  /* scanlines (used by both developer scenes) */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px);
+}
+.dev__tall-screen {
+  position: absolute;
+  top: 24%;
+  left: 1.5%;
+  width: 11%;
+  height: 38%;
+  padding: 1.6% 1.2%;
+  background: linear-gradient(160deg, #150b2e 0%, #0a0614 100%);
+  border: 3px solid #1a0630;
+  border-radius: 6px;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--pink) 50%, transparent);
+}
+.dev__tower {
+  position: absolute;
+  top: 30%;
+  right: 1.5%;
+  width: 9%;
+  height: 52%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  background: linear-gradient(180deg, rgb(18 10 36 / 0.92), rgb(10 6 20 / 0.96));
+  border: 3px solid #0a0614;
+  border-radius: 8px;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--purple) 50%, transparent);
+}
+.dev__fan {
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #120a24 0 22%, transparent 23%),
+    conic-gradient(from 0deg, var(--pink), var(--orange), var(--gold), var(--cyan), var(--purple), var(--pink));
+  -webkit-mask: radial-gradient(circle, #000 0 34%, transparent 35% 60%, #000 61% 71%, transparent 72%);
+  mask: radial-gradient(circle, #000 0 34%, transparent 35% 60%, #000 61% 71%, transparent 72%);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--pink) 85%, transparent));
+  animation: fan-spin 4s linear infinite;
+}
+@keyframes fan-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .dev__words {
+    display: none;
+  }
+  .dev__sign {
+    top: 12%;
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .dev__shelf--l {
+    top: 23%;
+    left: 4%;
+    width: 38%;
+  }
+  .dev__shelf--r {
+    top: 23%;
+    right: 4%;
+    width: 38%;
+  }
+  .dev__monitor {
+    width: 34%;
+  }
+  .dev__monitor--l {
+    left: 2%;
+  }
+  .dev__monitor--r {
+    right: 2%;
+  }
+  .dev__keyboard {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dev__fan,
+  .dev__sign-icon {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Loader (IT): code editor + neon sign panels
+   ========================================================= */
+.lpanel__img--code {
+  top: 0;
+  right: 0;
+  width: 44.2%;
+  height: 52%;
+  transform-origin: 70% 40%;
+  background:
+    radial-gradient(ellipse 60% 70% at 100% 0%, color-mix(in srgb, var(--magenta) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, color-mix(in srgb, var(--orange) 30%, transparent), transparent 70%),
+    linear-gradient(160deg, #1a0b3a 0%, #120a24 100%);
+}
+.lcode {
+  position: absolute;
+  top: 19%;
+  left: 9%;
+  right: 4%;
+  bottom: 7%;
+  margin: 0;
+  padding: 3em 1.3em 1em;
+  overflow: hidden;
+  font: 500 clamp(9px, 1.02vw, 15px) / 1.65 var(--mono);
+  white-space: pre;
+  color: #e9ddff;
+  background: rgb(10 6 20 / 0.86);
+  border: 1px solid color-mix(in srgb, var(--magenta) 40%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--magenta) 35%, transparent);
+}
+.lcode__tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.55em 1.3em;
+  font-size: 0.85em;
+  color: #d6b8ff;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--magenta) 25%, transparent);
+}
+.lcode b {
+  font-weight: inherit;
+}
+.lcode .k {
+  color: var(--pink);
+}
+.lcode .v {
+  color: var(--gold);
+}
+.lcode .s {
+  color: var(--green);
+}
+.lcode .n {
+  color: var(--orange);
+}
+.lcode .f {
+  color: var(--cyan);
+}
+.lcode .c {
+  color: #7d6a9e;
+}
+.lpanel__img--neon {
+  right: 0;
+  bottom: 0;
+  width: 46.2%;
+  height: 54.5%;
+  transform-origin: 40% 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 8% 6%;
+  background:
+    radial-gradient(ellipse 55% 55% at 55% 45%, color-mix(in srgb, var(--pink) 40%, transparent), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 12.5%),
+    linear-gradient(180deg, #1a0b3a 0%, #2a0c52 60%, #3a0f5c 100%);
+}
+.lpanel__neon {
+  width: 32%;
+  height: auto;
+  color: #ffd1e8;
+  filter: drop-shadow(0 0 3px var(--pink)) drop-shadow(0 0 12px var(--pink))
+    drop-shadow(0 0 28px color-mix(in srgb, var(--pink) 80%, transparent));
+}
+.lpanel__neon-text {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(16px, 2.6vw, 40px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e8fbff;
+  text-shadow:
+    0 0 4px var(--cyan),
+    0 0 16px var(--cyan),
+    0 0 40px color-mix(in srgb, var(--cyan) 80%, transparent);
+}
+@media (max-aspect-ratio: 5 / 6) {
+  .lpanel__img--code {
+    top: auto;
+    right: auto;
+    left: 0;
+    bottom: 0;
+    width: 49%;
+    height: 39.5%;
+  }
+  .lcode {
+    top: 16%;
+    left: 5%;
+    right: 5%;
+    font-size: clamp(7px, 2vw, 12px);
+  }
+  .lpanel__img--neon {
+    width: 52%;
+    height: 42.5%;
+    padding: 0 0 12% 4%;
+  }
+}

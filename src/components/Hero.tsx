@@ -5,8 +5,18 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onReady } from "@/lib/ready";
 import { scrollToTarget } from "@/lib/lenis";
-import { Palm, Stars, Towers } from "./Art";
+import { Palm, Stars } from "./Art";
+import { CityScene, DeskScene, RoomScene, SpiderScene } from "./Scenes";
 import { profile } from "@/data/profile";
+import { POSTER, THEME } from "@/lib/theme";
+
+// Which world sits behind "Full Stack Web Developer" after the zoom.
+// "desk" = photo of you coding at your desk, "room" = drawn neon developer room,
+// "spider" = red-blue web-slinger night, "city" = teal comic-poster city.
+// Follows the site theme (src/lib/theme.ts); set it by hand to mix and match.
+const SCENES = { desk: DeskScene, room: RoomScene, spider: SpiderScene, city: CityScene };
+const SCENE_THEME: keyof typeof SCENES = THEME === "it" ? "desk" : "city";
+const Scene = SCENES[SCENE_THEME];
 
 /** Sum offsetLeft/Top up to `stop` — layout values, unaffected by transforms. */
 function offsetWithin(el: HTMLElement, stop: HTMLElement) {
@@ -20,9 +30,6 @@ function offsetWithin(el: HTMLElement, stop: HTMLElement) {
   }
   return { x, y };
 }
-
-// Hero poster + where the face sits in it (as a fraction of the image). Update both if you swap the poster.
-const POSTER = { src: "/poster-shijin.webp", w: 1107, h: 1421, faceX: 0.53, faceY: 0.205 };
 
 /** Face position inside the poster box, matching CSS object-fit: cover + object-position: 50% 0%. */
 function faceOrigin(box: HTMLElement) {
@@ -139,22 +146,8 @@ export default function Hero() {
   return (
     <section ref={root} id="top" className="hero">
       {/* Layer 1 — the world behind the name */}
-      <div className="scene js-scene">
-        {/* Comic-poster city like the poster's teal panel, framed by slanted side panels */}
-        <div className="scene__sky" />
-        <Towers className="scene__towers" />
-        <div className="scene__ground" />
-        <div className="scene__dots" />
-        <div className="scene__side scene__side--l" aria-hidden="true">
-          <div className="scene__side-fill">
-            <Palm className="scene__palm" />
-          </div>
-        </div>
-        <div className="scene__side scene__side--r" aria-hidden="true">
-          <div className="scene__side-fill">
-            <Palm className="scene__palm" flip />
-          </div>
-        </div>
+      <div className={`scene scene--${SCENE_THEME} js-scene`}>
+        <Scene />
         <div className="scene__content">
           <p className="scene__kicker js-scene-fade">Malappuram, Kerala · Shipping since 2024</p>
           <h2 className="scene__title">

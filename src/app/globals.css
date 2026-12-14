@@ -4,6 +4,7 @@
 
 :root {
   --bg: #0a0614;
+  --bg-rgb: 10 6 20; /* same colour as --bg, for see-through shades */
   --bg-2: #120a24;
   --ink: #f7f1ff;
   --muted: #b6a6d4;
@@ -268,7 +269,7 @@ button {
   left: 0;
   bottom: 0;
   width: 57%;
-  background: url("/poster-shijin.webp") 52% 18% / cover no-repeat;
+  background: var(--poster, url("/poster-shijin.webp")) 52% 18% / cover no-repeat;
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -617,7 +618,7 @@ button {
   display: flex;
   gap: 4px;
   padding: 6px;
-  background: rgba(10, 6, 20, 0.55);
+  background: rgb(var(--bg-rgb) / 0.55);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   backdrop-filter: blur(14px);
@@ -700,7 +701,7 @@ button {
   right: 0;
   bottom: 0;
   height: 26%;
-  background: linear-gradient(180deg, rgba(10, 6, 20, 0) 0%, rgba(10, 6, 20, 0.7) 55%, #0a0614 100%);
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0) 0%, rgb(var(--bg-rgb) / 0.7) 55%, var(--bg) 100%);
 }
 .scene__dots,
 .scene__dots::before {
@@ -774,7 +775,7 @@ button {
   position: absolute;
   inset: auto 0 0;
   height: 26%;
-  background: linear-gradient(180deg, rgba(10, 6, 20, 0), #0a0614);
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0), var(--bg));
 }
 .scene__palm {
   position: absolute;
@@ -859,6 +860,162 @@ button {
   gap: 14px;
 }
 
+/* ---- Scene theme: red-and-blue web-slinger night ---- */
+.spider__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 92%, #d4143c 0%, #7a1050 30%, #2a1660 58%, transparent 82%),
+    linear-gradient(180deg, #04061a 0%, #0b1140 45%, #1a1556 75%, #3a0f4a 100%);
+}
+.spider__burst {
+  /* comic action lines */
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 48%,
+    rgba(255, 255, 255, 0.07) 0deg 1.2deg,
+    transparent 1.2deg 7.5deg
+  );
+  -webkit-mask: radial-gradient(circle at 50% 48%, transparent 22%, #000 72%);
+  mask: radial-gradient(circle at 50% 48%, transparent 22%, #000 72%);
+}
+.spider__moon {
+  position: absolute;
+  left: 70%;
+  top: 27%;
+  width: min(30vw, 44vh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #fff6f2 0%, #ffd0d4 45%, #ff8a9b 80%, #ff5a78 100%);
+  box-shadow:
+    0 0 60px 10px rgba(255, 70, 110, 0.45),
+    0 0 160px 40px rgba(255, 40, 90, 0.22);
+  overflow: hidden;
+}
+.spider__moon::after {
+  /* halftone shading on the moon */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgba(200, 20, 60, 0.35) 1.4px, transparent 1.9px) 0 0 / 7px 7px;
+  -webkit-mask: radial-gradient(circle at 30% 30%, transparent 35%, #000 85%);
+  mask: radial-gradient(circle at 30% 30%, transparent 35%, #000 85%);
+}
+.spider__dots,
+.spider__dots::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spider__dots {
+  background: radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 1.5px) 0 0 / 5px 5px;
+}
+.spider__dots::before {
+  /* red print dots in the city glow */
+  content: "";
+  background: radial-gradient(rgba(255, 60, 90, 0.22) 1.4px, transparent 1.9px) 0 0 / 8px 8px;
+  -webkit-mask: linear-gradient(0deg, #000, transparent 55%);
+  mask: linear-gradient(0deg, #000, transparent 55%);
+}
+.spider__hang {
+  /* a spider swinging on its thread in front of the moon */
+  position: absolute;
+  top: 0;
+  left: 76%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: spider-swing 5s ease-in-out infinite;
+}
+.spider__thread {
+  width: 1.5px;
+  height: 25vh;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.75));
+}
+.spider__bug {
+  width: clamp(34px, 3.4vw, 50px);
+  margin-top: -6px;
+  color: #070a1f;
+  filter: drop-shadow(0 0 6px rgba(255, 60, 90, 0.7));
+}
+@keyframes spider-swing {
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+  50% {
+    rotate: 6deg;
+  }
+}
+/* side panels: red with dark web, blue with white web */
+.scene--spider .scene__side--l .scene__side-fill {
+  background: linear-gradient(175deg, #ff3045 0%, #d6102c 55%, #8c0a1f 100%);
+}
+.scene--spider .scene__side--r .scene__side-fill {
+  background: linear-gradient(185deg, #2f7bff 0%, #1d4fd0 50%, #0f2a7a 100%);
+}
+.spider__web {
+  position: absolute;
+  width: 80vh;
+  aspect-ratio: 1;
+}
+.scene__side--l .spider__web {
+  left: -40vh;
+  top: calc(30% - 40vh);
+  color: rgba(20, 0, 8, 0.6);
+}
+.scene__side--r .spider__web {
+  right: -40vh;
+  top: calc(68% - 40vh);
+  color: rgba(255, 255, 255, 0.45);
+}
+/* text in red and blue, with a printing-glitch offset on the title */
+.scene--spider .scene__content::before {
+  background: radial-gradient(ellipse 55% 42% at 50% 48%, rgba(7, 10, 31, 0.5), transparent 75%);
+}
+.scene--spider .scene__kicker {
+  color: #fff;
+  background: #e0102f;
+  box-shadow: 4px 4px 0 #070a1f;
+}
+.scene--spider .scene__title {
+  -webkit-text-stroke-color: #070a1f;
+  filter: drop-shadow(-0.035em 0 0 rgba(255, 36, 72, 0.95)) drop-shadow(0.04em 0.025em 0 rgba(45, 110, 255, 0.95));
+}
+.scene--spider .scene__title .grad-text {
+  background: linear-gradient(180deg, #ffffff 0%, #ffd6da 30%, #ff4057 65%, #c8102e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.scene--spider .scene__sub {
+  color: #f2f4ff;
+  background: rgba(7, 10, 31, 0.88);
+}
+.scene--spider .btn--ghost {
+  background: rgba(7, 10, 31, 0.85);
+}
+@media (max-aspect-ratio: 3/4) {
+  .spider__moon {
+    left: 64%;
+    top: 21%;
+    width: min(58vw, 30vh);
+  }
+  .spider__hang {
+    left: 58%;
+  }
+  .spider__thread {
+    height: 17vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spider__hang {
+    animation: none;
+  }
+}
+
 /* ---- Layer 2: mask (name with the scene showing through) ---- */
 .mask {
   position: absolute;
@@ -873,7 +1030,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0614;
+  background: var(--bg);
 }
 .mask__text {
   position: relative;
@@ -902,7 +1059,7 @@ button {
 .hero__bg-img {
   position: absolute;
   inset: 0;
-  background: url("/poster-shijin.webp") center / cover no-repeat;
+  background: var(--poster, url("/poster-shijin.webp")) center / cover no-repeat;
   filter: blur(38px) saturate(1.5) brightness(0.55);
   transform: scale(1.1);
 }
@@ -955,9 +1112,9 @@ button {
   background: linear-gradient(
     180deg,
     transparent 60%,
-    rgba(10, 6, 20, 0.55) 72%,
-    rgba(10, 6, 20, 0.9) 84%,
-    #0a0614 94%
+    rgb(var(--bg-rgb) / 0.55) 72%,
+    rgb(var(--bg-rgb) / 0.9) 84%,
+    var(--bg) 94%
   );
 }
 
@@ -1075,7 +1232,7 @@ button {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, #0a0614 0%, rgba(10, 6, 20, 0.85) 14%, rgba(10, 6, 20, 0) 42%);
+  background: linear-gradient(0deg, var(--bg) 0%, rgb(var(--bg-rgb) / 0.85) 14%, rgb(var(--bg-rgb) / 0) 42%);
 }
 .hero__bg {
   z-index: 0;
@@ -1109,7 +1266,7 @@ button {
 }
 .logo__word {
   display: inline-block;
-  filter: drop-shadow(0 6px 0 rgba(10, 6, 20, 0.9));
+  filter: drop-shadow(0 6px 0 rgb(var(--bg-rgb) / 0.9));
 }
 .logo__p {
   display: inline-block;
@@ -1129,7 +1286,7 @@ button {
   font-size: clamp(10px, 1.05vw, 15px);
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  background: #0a0614;
+  background: var(--bg);
   border: 1px solid rgba(255, 255, 255, 0.25);
   transform: skewX(-12deg);
 }
@@ -1191,7 +1348,7 @@ button {
   font-family: var(--display);
   font-size: 13px;
   letter-spacing: 0.2em;
-  color: #0a0614;
+  color: var(--bg);
   background: var(--gold);
   transform: skewX(-12deg);
 }
@@ -1216,7 +1373,7 @@ button {
 .profile {
   background:
     radial-gradient(ellipse 70% 50% at 100% 0%, rgba(139, 44, 245, 0.18), transparent 60%),
-    linear-gradient(180deg, #0a0614 0%, #0e0820 100%);
+    linear-gradient(180deg, var(--bg) 0%, #0e0820 100%);
 }
 .profile__grid {
   display: grid;
@@ -1246,7 +1403,7 @@ button {
   position: relative;
   aspect-ratio: 4 / 4.4;
   /* illustrated poster, cropped to head + shoulders */
-  background: url("/poster-shijin.webp") 56% 9% / 190% auto no-repeat;
+  background: var(--poster, url("/poster-shijin.webp")) 56% 9% / 190% auto no-repeat;
   filter: contrast(1.06) saturate(1.08);
   border: 3px solid #1b1030;
   overflow: hidden;
@@ -1494,7 +1651,7 @@ button {
   padding: 6%;
   text-align: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #2a1450, #0a0614 75%);
+  background: radial-gradient(circle at 50% 30%, #2a1450, var(--bg) 75%);
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12), 0 0 60px rgba(255, 46, 136, 0.25);
 }
 .wheel__tag {
@@ -1532,7 +1689,7 @@ button {
   height: 100svh;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(10, 6, 20, 0) 60%, rgba(10, 6, 20, 0.9)),
+    linear-gradient(180deg, rgb(var(--bg-rgb) / 0) 60%, rgb(var(--bg-rgb) / 0.9)),
     radial-gradient(ellipse 80% 60% at 20% 30%, rgba(34, 211, 238, 0.14), transparent 60%),
     linear-gradient(120deg, #120a24 0%, #1d0b36 50%, #2a0c3d 100%);
 }
@@ -1732,7 +1889,7 @@ button {
 .heists {
   background:
     radial-gradient(ellipse 70% 40% at 0% 20%, rgba(255, 122, 89, 0.14), transparent 60%),
-    #0a0614;
+    var(--bg);
 }
 .heists__stack {
   position: relative;
@@ -2003,7 +2160,7 @@ button {
   position: relative;
   padding: 8vh 0;
   overflow: hidden;
-  background: #0a0614;
+  background: var(--bg);
 }
 .marquee__band {
   padding: 14px 0;
@@ -2045,7 +2202,7 @@ button {
 .contact {
   overflow: hidden;
   padding-bottom: 40px;
-  background: linear-gradient(180deg, #0a0614 0%, #1a0832 60%, #2b0b3f 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, #1a0832 60%, #2b0b3f 100%);
 }
 .contact__glow {
   position: absolute;
@@ -2091,7 +2248,7 @@ button {
 .wanted__photo {
   aspect-ratio: 1;
   /* illustrated poster, cropped to head + shoulders */
-  background: url("/poster-shijin.webp") 56% 7% / 190% auto no-repeat;
+  background: var(--poster, url("/poster-shijin.webp")) 56% 7% / 190% auto no-repeat;
   border: 4px solid #2b1a10;
   filter: sepia(0.35) contrast(1.05);
 }
@@ -2217,7 +2374,7 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(10, 6, 20, 0.6);
+  background: rgb(var(--bg-rgb) / 0.6);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(12px);
 }
@@ -2355,7 +2512,7 @@ button {
     object-position: 50% 0%;
   }
   .poster__fade {
-    background: linear-gradient(180deg, transparent 56%, rgba(10, 6, 20, 0.6) 68%, rgba(10, 6, 20, 0.92) 80%, #0a0614 90%);
+    background: linear-gradient(180deg, transparent 56%, rgb(var(--bg-rgb) / 0.6) 68%, rgb(var(--bg-rgb) / 0.92) 80%, var(--bg) 90%);
   }
   .hero__hint {
     display: none;
@@ -2808,7 +2965,7 @@ button {
     radial-gradient(ellipse 40% 40% at 62% 38%, rgba(255, 46, 136, 0.22), transparent 70%),
     radial-gradient(ellipse 35% 40% at 40% 70%, rgba(139, 44, 245, 0.28), transparent 70%),
     radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px) 0 0 / 6px 6px,
-    #0a0614;
+    var(--bg);
 }
 .pt__content {
   position: absolute;
@@ -2879,7 +3036,7 @@ button {
     var(--bg);
 }
 .board__hud {
-  background: linear-gradient(180deg, rgba(10, 6, 20, 0.92), rgba(10, 6, 20, 0));
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.92), rgb(var(--bg-rgb) / 0));
 }
 .board__hud a {
   color: inherit;

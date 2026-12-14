@@ -16,15 +16,17 @@ Everything — summary, skills, experience, projects, contact — is in [`src/da
 
 - Projects live in `heists` there. `featured: true` puts one in the stacked cards on the home page; every project is on the Heist Board page (`/projects`). `mock` picks its fake app window (`orders`, `dispatch`, `store`, `yacht`).
 - Links between pages use `TransitionLink` (in `src/components`) so they get the full-screen wipe.
-- Hero poster: `public/poster-shijin.webp`. To swap it, add the new image and update `POSTER` (file name, size, face position) at the top of [`src/components/Hero.tsx`](src/components/Hero.tsx), plus the background `url()` in `globals.css` and the preload in `Loader.tsx`. Use a new file name so old cached versions are not served.
+- Look: [`src/lib/theme.ts`](src/lib/theme.ts) switches the whole site with one line. `"it"` = developer theme (desk photos, code loader, LED-lit wall behind every section; styles in `src/app/theme-it.css`), `"gta"` = the original comic-poster look. Both use the neon-sunset colours in `globals.css`.
+- Hero poster: `public/poster-shijin-dev.webp` (IT) or `public/poster-shijin.webp` (GTA). To swap one, add the new image and update its entry in `POSTERS` (file name, size, face position) in `theme.ts`; the loader, hero, profile card and wanted poster all follow. Use a new file name so old cached versions are not served.
+- Scene behind "Full Stack Web Developer": your desk photo `public/scene-dev-desk.webp`.
 - Resume download: `public/Shijin_P_Resume.pdf`
 
 ## Scroll story
 
 | Section | Effect |
 | --- | --- |
-| Loader | Comic-panel loading screen (poster, sunset, city) with tips, spinner + progress; wipes up. First visit only |
-| Hero | Pinned: poster zooms in → name appears with the city inside its letters → fly through the "I" into a teal comic-poster city (skyscrapers, print dots, slanted side panels) |
+| Loader | Comic-panel loading screen (poster plus a code editor and neon sign, or sunset and city in the GTA look) with tips, spinner + progress; wipes up. First visit only |
+| Hero | Pinned: poster zooms in → name appears with the next scene inside its letters → fly through the "I" into the scene from `SCENE_THEME` in `Hero.tsx`: `"desk"` (desk photo, IT default), `"room"` (drawn neon room), `"city"` (teal comic-poster city, GTA default) or `"spider"` (red-blue web-slinger night) |
 | Profile | Card swing-in, scroll-scrubbed word highlight, count-ups, stat bars |
 | Arsenal | Interactive skill wheel (hover / auto-cycle) |
 | Missions | Pinned horizontal scroll through work experience |

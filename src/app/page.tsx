@@ -9,6 +9,7 @@ import Marquee from "@/components/Marquee";
 import Contact from "@/components/Contact";
 import Hud from "@/components/Hud";
 import Reveals from "@/components/Reveals";
+import SiteBg from "@/components/SiteBg";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <Contact />
       </main>
       {/* Mounted after the sections so their scroll triggers measure pinned layout correctly */}
+      <SiteBg />
       <Hud />
       <Reveals />
     </>

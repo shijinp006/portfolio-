@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SmoothScroll from "@/components/SmoothScroll";
 import ProjectsBoard from "@/components/ProjectsBoard";
+import SiteBg from "@/components/SiteBg";
 
 export const metadata: Metadata = {
   title: "Heist Board — Shijin P",
@@ -12,6 +13,7 @@ export default function ProjectsPage() {
     <>
       <SmoothScroll />
       <ProjectsBoard />
+      <SiteBg />
     </>
   );
 }

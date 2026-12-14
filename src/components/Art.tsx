@@ -82,13 +82,133 @@ function towerPaths(seed: number, minH: number, maxH: number, valley: number) {
 const FAR_TOWERS = towerPaths(11, 220, 480, 0.1);
 const NEAR_TOWERS = towerPaths(29, 130, 440, 0.45);
 
+const TOWER_TONES = {
+  teal: { far: "#11728a", farOpacity: 0.8, near: "#043753", trim: "#0b5674", trimOpacity: 0.7 },
+  night: { far: "#2b1a66", farOpacity: 0.9, near: "#070a1f", trim: "#2f6bff", trimOpacity: 0.35 },
+};
+
 /** Comic-poster city: a hazy back row and a dark front row of skyscrapers. */
-export function Towers({ className = "" }: { className?: string }) {
+export function Towers({ className = "", tone = "teal" }: { className?: string; tone?: keyof typeof TOWER_TONES }) {
+  const c = TOWER_TONES[tone];
   return (
     <svg className={className} viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d={FAR_TOWERS.body} fill="#11728a" opacity="0.8" />
-      <path d={NEAR_TOWERS.body} fill="#043753" />
-      <path d={NEAR_TOWERS.trim} fill="#0b5674" opacity="0.7" />
+      <path d={FAR_TOWERS.body} fill={c.far} opacity={c.farOpacity} />
+      <path d={NEAR_TOWERS.body} fill={c.near} />
+      <path d={NEAR_TOWERS.trim} fill={c.trim} opacity={c.trimOpacity} />
+    </svg>
+  );
+}
+
+/** Spider-web path: spokes plus rings that sag between them. Centre at 0,0, radius 100. */
+function webPath(spokes: number, rings: number) {
+  const f = (n: number) => n.toFixed(1);
+  const pt = (r: number, i: number) => {
+    const a = (i / spokes) * Math.PI * 2;
+    return [r * Math.cos(a), r * Math.sin(a)];
+  };
+  let d = "";
+  for (let i = 0; i < spokes; i++) {
+    const [x, y] = pt(100, i);
+    d += `M0 0L${f(x)} ${f(y)}`;
+  }
+  for (let k = 1; k <= rings; k++) {
+    const r = 100 * (k / rings) ** 1.15; // rings tighter near the centre
+    const [x0, y0] = pt(r, 0);
+    d += `M${f(x0)} ${f(y0)}`;
+    for (let i = 0; i < spokes; i++) {
+      const [cx, cy] = pt(r * 0.82, i + 0.5);
+      const [x, y] = pt(r, i + 1);
+      d += `Q${f(cx)} ${f(cy)} ${f(x)} ${f(y)}`;
+    }
+  }
+  return d;
+}
+const WEB = webPath(14, 8);
+
+export function Web({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="-100 -100 200 200" aria-hidden="true">
+      <path
+        d={WEB}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+/** A small cartoon spider (its thread is drawn by CSS above it). */
+export function Spider({ className = "" }: { className?: string }) {
+  const legs = ["M25 24Q14 12 8 18", "M24 28Q12 22 5 30", "M24 34Q12 36 7 44", "M25 38Q16 46 12 54"];
+  return (
+    <svg className={className} viewBox="0 0 60 60" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+        {legs.map((d) => (
+          <path key={d} d={d} />
+        ))}
+        <g transform="translate(60 0) scale(-1 1)">
+          {legs.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+      </g>
+      <ellipse cx="30" cy="36" rx="7.5" ry="9.5" fill="currentColor" />
+      <circle cx="30" cy="24" r="5.5" fill="currentColor" />
+      <circle cx="28" cy="23" r="1.3" fill="#fff" />
+      <circle cx="32" cy="23" r="1.3" fill="#fff" />
+    </svg>
+  );
+}
+
+// Editor lines as [indent, token widths in %]. Fixed, so the server and browser draw the same screen.
+const CODE_ROWS: [number, number[]][] = [
+  [0, [18, 26, 8]],
+  [1, [14, 30]],
+  [1, [10, 22, 16]],
+  [2, [26, 12]],
+  [2, [16, 20, 10]],
+  [1, [8]],
+  [0, []],
+  [0, [22, 14, 18]],
+  [1, [12, 34]],
+  [2, [20, 16]],
+  [2, [30]],
+  [1, [10, 12]],
+  [0, [8]],
+  [0, []],
+  [0, [14, 28]],
+  [1, [24, 10, 14]],
+  [1, [18]],
+  [0, [6]],
+];
+
+/** A code editor's text, drawn as coloured syntax bars (too small to read anyway on monitors). */
+export function CodeLines({ className = "", rows = CODE_ROWS.length }: { className?: string; rows?: number }) {
+  return (
+    <div className={`code-lines ${className}`} aria-hidden="true">
+      {CODE_ROWS.slice(0, rows).map(([indent, parts], i) => (
+        <div key={i} className="code-lines__row" style={{ paddingLeft: `${indent * 7}%` }}>
+          {parts.map((w, j) => (
+            <i key={j} className={`code-lines__tok code-lines__tok--${(i * 3 + j) % 5}`} style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Neon "</>" tube sign. Colour comes from `currentColor`; the glow is CSS. */
+export function NeonCode({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 200 120" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M58 22 L18 60 L58 98" />
+        <path d="M118 14 L84 106" />
+        <path d="M142 22 L182 60 L142 98" />
+      </g>
     </svg>
   );
 }

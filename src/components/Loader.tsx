@@ -4,10 +4,31 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { isReady, setReady } from "@/lib/ready";
 import { loadingTips } from "@/data/profile";
-import { Palm, Skyline } from "@/components/Art";
+import { NeonCode, Palm, Skyline } from "@/components/Art";
+import { POSTER, THEME } from "@/lib/theme";
 
 const MIN_TIME = 2600;
-const POSTER_SRC = "/poster-shijin.webp";
+const POSTER_SRC = POSTER.src;
+
+/** The intro "file" shown in the loader's code panel (IT theme). */
+function CodeFile() {
+  return (
+    <pre className="lcode" aria-hidden="true">
+      <span className="lcode__tab">shijin.ts</span>
+      <code>
+        <b className="k">const</b> <b className="v">shijin</b> = {"{"}
+        {"\n"}  role: <b className="s">&quot;Full Stack Developer&quot;</b>,
+        {"\n"}  stack: [<b className="s">&quot;React&quot;</b>, <b className="s">&quot;Next.js&quot;</b>, <b className="s">&quot;Node&quot;</b>, <b className="s">&quot;MongoDB&quot;</b>],
+        {"\n"}  home: <b className="s">&quot;Malappuram, Kerala&quot;</b>,
+        {"\n"}  coffee: <b className="n">Infinity</b>,
+        {"\n"}{"}"};
+        {"\n"}
+        {"\n"}<b className="k">await</b> <b className="f">build</b>(shijin);
+        {"\n"}<b className="f">ship</b>(<b className="s">&quot;portfolio&quot;</b>); <i className="c">{"// loading..."}</i>
+      </code>
+    </pre>
+  );
+}
 
 export default function Loader() {
   const root = useRef<HTMLDivElement>(null);
@@ -109,25 +130,48 @@ export default function Loader() {
           <div ref={poster} className="lpanel__img lpanel__img--poster js-lpanel-img" />
         </div>
 
-        {/* 2: sunset beach */}
-        <div className="lpanel lpanel--sunset js-lpanel">
-          <div className="lpanel__img lpanel__img--sunset js-lpanel-img">
-            <div className="lpanel__sun" />
-            <div className="lpanel__sea" />
-            <Palm className="lpanel__palm" />
-            <Palm className="lpanel__palm lpanel__palm--2" flip />
-          </div>
-          <span className="lpanel__cap js-lcap">MERN · Next.js</span>
-        </div>
+        {THEME === "it" ? (
+          <>
+            {/* 2: code editor */}
+            <div className="lpanel lpanel--sunset js-lpanel">
+              <div className="lpanel__img lpanel__img--code js-lpanel-img">
+                <CodeFile />
+              </div>
+              <span className="lpanel__cap js-lcap">MERN · Next.js</span>
+            </div>
 
-        {/* 3: neon city */}
-        <div className="lpanel lpanel--city js-lpanel">
-          <div className="lpanel__img lpanel__img--city js-lpanel-img">
-            <div className="lpanel__moon" />
-            <Skyline className="lpanel__skyline" />
-          </div>
-          <span className="lpanel__cap lpanel__cap--city js-lcap">Malappuram, Kerala</span>
-        </div>
+            {/* 3: neon sign on the wall */}
+            <div className="lpanel lpanel--city js-lpanel">
+              <div className="lpanel__img lpanel__img--neon js-lpanel-img">
+                <NeonCode className="lpanel__neon" />
+                <span className="lpanel__neon-text">Developer</span>
+              </div>
+              <span className="lpanel__cap lpanel__cap--city js-lcap">Malappuram, Kerala</span>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* 2: sunset beach */}
+            <div className="lpanel lpanel--sunset js-lpanel">
+              <div className="lpanel__img lpanel__img--sunset js-lpanel-img">
+                <div className="lpanel__sun" />
+                <div className="lpanel__sea" />
+                <Palm className="lpanel__palm" />
+                <Palm className="lpanel__palm lpanel__palm--2" flip />
+              </div>
+              <span className="lpanel__cap js-lcap">MERN · Next.js</span>
+            </div>
+
+            {/* 3: neon city */}
+            <div className="lpanel lpanel--city js-lpanel">
+              <div className="lpanel__img lpanel__img--city js-lpanel-img">
+                <div className="lpanel__moon" />
+                <Skyline className="lpanel__skyline" />
+              </div>
+              <span className="lpanel__cap lpanel__cap--city js-lcap">Malappuram, Kerala</span>
+            </div>
+          </>
+        )}
       </div>
 
       <div className="loader__foot">
